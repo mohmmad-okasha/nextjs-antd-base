@@ -1,0 +1,356 @@
+@import "antd/dist/reset.css";
+:root {
+  --primary-color: #098290;
+  --selected-color: #06707b;
+  --secondary-color: #f6ffed;
+  --font-size: 16px;
+  --border-radius: 4px;
+}
+
+/*@font-face {
+  font-family: "NotoSansArabic";
+  src: url("../public/NotoSansArabic-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}*/
+
+@font-face {
+  font-family: "NotoSansArabic";
+  src: local("NotoSansArabic"), url(../public/NotoSansArabic-Regular.ttf) format("truetype");
+}
+
+/* Global tweak: make AntD multiple Select more compact (CSS-only) */
+.ant-select-multiple .ant-select-selector  {
+  min-height: 32px; /* match typical input height */
+  height: 32px !important;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+ .ant-select-selector{
+  max-height: 20px !important;
+}
+ 
+
+.ant-select-multiple .ant-select-selection-overflow {
+  flex-wrap: nowrap; /* keep single line */
+}
+.ant-select-multiple .ant-select-selection-item {
+  margin-top: 2px;
+  margin-bottom: 2px;
+  line-height: 20px; /* compact tag line-height */
+}
+
+/* Normalize heights for single Select, Input.Search, and DatePicker */
+.ant-select-single .ant-select-selector {
+  min-height: 32px;
+}
+.ant-input-affix-wrapper {
+  min-height: 32px;
+}
+.ant-picker {
+  min-height: 32px;
+}
+
+* {
+  font-family: "NotoSansArabic" !important;
+}
+
+
+
+.ant-layout-sider-trigger {
+  background-color: hsla(0, 0%, 0%, 0) !important;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* Scrollbar theme (light) */
+  --scroll-thumb: rgba(0, 0, 0, 0.28);
+  --scroll-thumb-hover: rgba(0, 0, 0, 0.38);
+  --scroll-track: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+.swal2-popup {
+  border-radius: 15 !important;
+}
+.swal2-title {
+  font-size: 22px !important;
+}
+
+.swal2-styled.swal2-confirm {
+  background: var(--primary-color) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 15 !important;
+}
+
+/* SweetAlert2 theming to match app dark mode */
+html[data-theme="dark"] {
+  --swal-bg: #141414;
+  --swal-title: #f0f0f0;
+  --swal-text: #d9d9d9;
+  --swal-border: #303030;
+  /* Scrollbar theme (dark) */
+  --scroll-thumb: rgba(255, 255, 255, 0.28);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.38);
+  --scroll-track: transparent;
+}
+
+html[data-theme="dark"] .swal2-popup {
+  background: var(--swal-bg) !important;
+  color: var(--swal-text) !important;
+  border: 1px solid var(--swal-border) !important;
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.48),
+    0 3px 6px -4px rgba(0, 0, 0, 0.36), 0 9px 28px 8px rgba(0, 0, 0, 0.64) !important;
+}
+
+html[data-theme="dark"] .swal2-title {
+  color: var(--swal-title) !important;
+}
+
+html[data-theme="dark"] .swal2-html-container {
+  color: var(--swal-text) !important;
+}
+
+html[data-theme="dark"] .swal2-input,
+html[data-theme="dark"] .swal2-textarea,
+html[data-theme="dark"] .swal2-select {
+  background: #1f1f1f !important;
+  color: var(--swal-title) !important;
+  border: 1px solid #434343 !important;
+}
+
+html[data-theme="dark"] .swal2-styled.swal2-cancel {
+  background: #2b2b2b !important;
+  color: var(--swal-title) !important;
+  border: 1px solid #434343 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .swal2-icon {
+  border-color: #434343 !important;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Full height and safe-area handling for mobile fullscreen */
+  min-height: 100dvh;
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Compact, themed scrollbar utility (Firefox + WebKit) */
+.thin-scrollbar {
+  /* Firefox */
+  scrollbar-width: thin; /* auto | thin | none */
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+.thin-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 8px;
+  border: 2px solid transparent; /* creates visual padding */
+  background-clip: padding-box;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Highlight the selected row */
+.selected-row-dark {
+  color: var(--primary-color); /* لون النص */
+  font-weight: bold; /* خط عريض */
+  background-color: transparent; /* بدون خلفية */
+}
+.selected-row-light {
+  color: var(--primary-color); /* لون النص */
+  font-weight: bold; /* خط عريض */
+  background-color: transparent; /* بدون خلفية */
+}
+
+.ant-btn {
+  box-shadow: none !important;
+}
+
+.ant-card-hoverable:hover{
+   border: 1px solid #a6a6a6 !important;
+   box-shadow: 0 0px !important;
+}
+
+.ant-card{
+  box-shadow: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+
+@media (max-width: 768px) {
+  .responsive-card-wrapper {
+    display: flex;
+    justify-content: center;
+    /*align-items: center;*/
+    min-height: 100vh; /* Full viewport height for vertical centering */
+    padding: 10px; /* Add some padding for better spacing on smaller screens */
+    box-sizing: border-box; /* Ensure padding doesn't affect dimensions */
+  }
+  .responsive-card {
+    width: 95vw !important; /* Make card use almost full width */
+    margin: 0 auto; /* Ensure horizontal centering */
+  }
+
+  /* Compact Ant Design cards on mobile */
+  .ant-card .ant-card-head {
+    padding: 8px 12px;
+  }
+  .ant-card .ant-card-head-title {
+    padding: 0;
+  }
+  .ant-card .ant-card-body {
+    padding: 12px;
+  }
+
+  /* Slightly reduce default Space gaps on mobile */
+  .ant-space {
+    gap: 8px !important;
+  }
+
+  /* Global: make all Ant Design Modal footers stack buttons vertically and full-width on mobile */
+  .ant-modal .ant-modal-footer {
+    display: block !important;
+  }
+  .ant-modal .ant-modal-footer .ant-btn {
+    width: 100% !important;
+    margin: 8px 0 0 0 !important; /* top spacing between stacked buttons */
+  }
+  /* Remove default inline-start gap between Ant buttons inside footer */
+  .ant-modal .ant-modal-footer .ant-btn + .ant-btn {
+    margin-inline-start: 0 !important;
+  }
+}
+
+.date-input {
+  height: 32px !important;
+  font-size: 10px !important;
+ }
+
+/* ===================== */
+/* Global text safeguards */
+/* ===================== */
+/* 1) Tables: prevent extremely long values from breaking layout */
+/*    Default: single-line with ellipsis and a reasonable max width */
+.ant-table {
+  table-layout: fixed; /* ensure cells respect width constraints */
+}
+.ant-table-wrapper .ant-table-cell {
+  max-width: 28ch; /* roughly ~28 characters */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Opt-out helper: allow wrapping when explicitly needed on a column/cell */
+.ant-table-wrapper .ant-table-cell.allow-wrap {
+  white-space: normal;
+  text-overflow: clip;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 2) Modals/Drawers: show long content comfortably without breaking layout */
+/* .ant-modal .ant-modal-body,
+.ant-drawer .ant-drawer-body {
+  max-height: 75vh;  
+  overflow: auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+} */
+
+/* 3) Descriptions and detail views: wrap long values nicely */
+.ant-descriptions .ant-descriptions-item-content,
+.ant-descriptions .ant-descriptions-item-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 4) Utilities for selective use in JSX where needed */
+.clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1; /* standard property for wider compatibility */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2; /* standard property for wider compatibility */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/*
+  Globally hide Ant Design tooltips when any modal is open
+  - Ant Design Modal/Drawer adds `ant-scrolling-effect` to the body
+  - SweetAlert2 adds `swal2-shown` to the body
+*/
+body.ant-scrolling-effect .ant-tooltip,
+body.swal2-shown .ant-tooltip {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+
+ /* stop mouse selection */
+* {
+  user-select: none;
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+}

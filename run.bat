@@ -1,0 +1,1 @@
+wt -w 0 nt -p "Command Prompt" cmd /k "cd /d C:\react\arsheef && npm run dev"
