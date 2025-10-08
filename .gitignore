@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.firebaserc
+firebase-debug.log
+.idx/dev.nix
+firestore-debug.log
+firebase.json
