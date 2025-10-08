@@ -7,26 +7,15 @@ import {
   Typography,
   ConfigProvider,
   Card,
-  Tooltip,
   Modal,
   Form,
   Input,
   Select,
-  Flex,
-  Col,
-  Row,
-  Dropdown,
   InputNumber,
   Empty,
 } from "antd";
 
-import {
-  ReloadOutlined,
-  SyncOutlined,
-  PlusOutlined,
-  MoreOutlined,
-  LockOutlined,
-} from "@ant-design/icons";
+import { PlusOutlined } from "@ant-design/icons";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "../context/languageContext";
@@ -34,12 +23,11 @@ import { useTheme } from "../context/themeContext";
 import { TableActions } from "../components/TableActions";
 import notify from "@/lib/notify";
 
-const { Title } = Typography;
+
 
 export default function ManageCompaniesPage() {
   const { data: session, status } = useSession();
-  const { lang, t } = useLanguage();
-  const { mode } = useTheme();
+  const { t } = useLanguage();
   const router = useRouter();
   const [companies, setCompanies] = useState([]);
   const [selectedCompany, setSelectedCompany] = useState<any | null>(null);
@@ -60,7 +48,7 @@ export default function ManageCompaniesPage() {
       const data = await res.json();
       console.log('companies', data);
       setCompanies(data.companies);
-    } catch (err) {
+    } catch {
       notify.fire({ icon: "error", title: (t.error || "Failed to fetch companies") as string, showConfirmButton: false, timer: 1500 });
     } finally {
       setLoading(false);
@@ -78,7 +66,7 @@ export default function ManageCompaniesPage() {
       });
       const data = await res.json();
       setUsers(data.users);
-    } catch (err) {
+    } catch {
       notify.fire({ icon: "error", title: (t.error || "Failed to fetch users") as string, showConfirmButton: false, timer: 1500 });
     } finally {
       setLoadingUsers(false);

@@ -4,8 +4,7 @@ import { MongoDBAdapter } from "@next-auth/mongodb-adapter";
 import clientPromise from "@/lib/mongodb";
 import { saveLog } from "@/lib/logs";
 import { compare } from "bcryptjs";
-import { scanAndNotifyExpiringFilesForCompany } from "@/lib/expiryScan";
-
+ 
 export const authOptions: NextAuthOptions = {
   adapter: MongoDBAdapter(clientPromise),
   providers: [
@@ -62,12 +61,7 @@ export const authOptions: NextAuthOptions = {
         if (userName) await saveLog("Login",{},userName,user?.compName);
         // After successful login, trigger an expiry scan for the user's company
         const compName = (user as any)?.compName || "";
-        if (compName) {
-          // Fire-and-forget; do not block sign-in flow
-          (async () => {
-            try { await scanAndNotifyExpiringFilesForCompany(compName, 7); } catch {}
-          })();
-        }
+         
       } catch {}
     },
     async signOut({ session, token }: any) {

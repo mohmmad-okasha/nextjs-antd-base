@@ -13,8 +13,8 @@ export function formatDateTime(input?: string | number | Date): string {
   if (hours === 0) hours = 12;
   const hh = String(hours).padStart(2, "0");
   return `${day}/${month}/${year} ${hh}:${minutes} ${ampm}`;
-
-}export function formatDate(input?: string | number | Date): string {
+}
+export function formatDate(input?: string | number | Date): string {
   if (!input) return "-";
   const d = new Date(input);
   if (isNaN(d.getTime())) return "-";

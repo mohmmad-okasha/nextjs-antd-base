@@ -7,7 +7,7 @@ import {
   countries,
   splitFullNumber,
   buildE164,
-} from "../utils/phone";
+} from "../../lib/phone";
 
 export type PhoneInputMeta = {
   countryCode: string;

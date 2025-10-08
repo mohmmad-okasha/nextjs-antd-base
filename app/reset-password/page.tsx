@@ -17,7 +17,7 @@ import { useTheme } from "../context/themeContext";
 import { theme as antdTheme } from "antd";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { isPhoneValid as isPhoneValidUtil } from "../utils/phone";
+import { isPhoneValid as isPhoneValidUtil } from "../../lib/phone";
 import PhoneInput, { PhoneInputMeta } from "../components/PhoneInput";
 import type { InputRef } from "antd";
 

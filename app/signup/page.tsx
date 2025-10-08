@@ -32,7 +32,7 @@ import { useRouter } from "next/navigation";
 import { auth } from "@/lib/firebase";
 import { RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
 import PhoneInput, { PhoneInputMeta } from "../components/PhoneInput";
-import { isPhoneValid as isPhoneValidUtil } from "../utils/phone";
+import { isPhoneValid as isPhoneValidUtil } from "../../lib/phone";
 import type { InputRef } from "antd";
 
 declare global {

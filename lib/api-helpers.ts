@@ -133,32 +133,6 @@ export async function getCompanyWithPlan() {
   return await getCompanyData('subscription');
 }
 
-// get files limit number for current company
-export async function getFilesLimitNumber() {
-  const company: any = await getCompanyWithPlan();
-  if (company?.error) return company;
-  
-  // Use the new helper function to get limits with specific field
-  const limits: any = await getLimitsByPlan(company.subscription?.plan, 'filesLimit');
-  if (limits?.error) return limits;
-  
-  return limits.filesLimit as number;
-}
-
-// ensure current company is under files limit
-export async function assertUnderFilesLimit() {
-  const compName = await getCompName();
-  if ((compName as any)?.error) return compName as any;
-  const db = await getDb();
-  const filesCount = await db
-    .collection("files")
-    .countDocuments({ compName, deletedAt: null });
-  const filesLimit: any = await getFilesLimitNumber();
-  if (filesLimit?.error) return filesLimit;
-  if (typeof filesLimit === "number" && filesCount >= filesLimit)
-    return { error: "Files limit reached - وصلت الحد الاعلى لعدد الملفات", status: 400 } as const;
-  return true as const;
-}
 
 // check if request is multipart/form-data
 export function isMultipartRequest(req: Request) {
@@ -181,15 +155,6 @@ export function parseJsonArrayField(value: unknown): string[] | undefined {
     if (Array.isArray(parsed)) return parsed.map((x) => String(x));
   } catch {}
   return undefined;
-}
-
-// convert a File/Blob to Buffer (Node runtime)
-export async function fileToBuffer(file: File | Blob): Promise<Buffer> {
-  const anyFile: any = file as any;
-  if (typeof anyFile?.arrayBuffer === "function") {
-    return Buffer.from(await anyFile.arrayBuffer());
-  }
-  return Buffer.from(await new Response(file as any).arrayBuffer());
 }
 
 // ---------- Additional reusable helpers for common patterns ----------
@@ -244,31 +209,3 @@ export async function getUserByField(field: string, value: any, fields?: string 
   return user;
 }
 
-// get department by id with specific fields
-export async function getDepartmentById(id: string, fields?: string | string[] | Record<string, 0 | 1>) {
-  const db = await getDb();
-  const buildProjection = (sel?: string | string[] | Record<string, 0 | 1>) => {
-    if (!sel) return undefined as undefined | Record<string, 0 | 1>;
-    if (typeof sel === "string") return { [sel]: 1, _id: 1 } as Record<string, 0 | 1>;
-    if (Array.isArray(sel)) {
-      const proj: Record<string, 0 | 1> = { _id: 1 };
-      for (const k of sel) proj[k] = 1;
-      return proj;
-    }
-    // object projection; include _id by default
-    return { _id: 1, ...sel } as Record<string, 0 | 1>;
-  };
-
-  try {
-    const department = await db
-      .collection("departments")
-      .findOne(
-        { _id: typeof id === 'string' ? new ObjectId(id) : id },
-        fields ? { projection: buildProjection(fields) } : undefined
-      );
-    if (!department) return { error: "Department not found", status: 404 } as const;
-    return department;
-  } catch (error) {
-    return { error: "Invalid department ID", status: 400 } as const;
-  }
-}

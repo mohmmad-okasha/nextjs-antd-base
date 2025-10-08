@@ -24,7 +24,7 @@ import { useLanguage } from "@/app/context/languageContext";
 import notify from "@/lib/notify";
 import { formatDateTime } from "@/lib/datetime";
 
-const { Title, Text } = Typography;
+const { Title } = Typography;
 
 // Preset choices (labels will be overridden with translations at render time)
 const typeOptions = [
@@ -58,7 +58,7 @@ const repeatOptions = [
 
 export default function AdminNotificationsPage() {
   const router = useRouter();
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const { data: session, status } = useSession();
 
   const [form] = Form.useForm();
@@ -66,6 +66,7 @@ export default function AdminNotificationsPage() {
 
   const [companies, setCompanies] = useState<any[]>([]);
   const [companyId, setCompanyId] = useState<string | undefined>();
+
   const [companyCompName, setCompanyCompName] = useState<string | undefined>();
 
   const [users, setUsers] = useState<any[]>([]);
@@ -121,7 +122,7 @@ export default function AdminNotificationsPage() {
       const res = await fetch("/api/company");
       const data = await res.json();
       setCompanies(data.companies || []);
-    } catch (e) {
+    } catch {
       setCompanies([]);
     }
   };
